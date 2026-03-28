@@ -5,7 +5,7 @@ import java.util.List;
 
 public class Wallet {
 
-    private String owner;
+    private Owner owner;
     private List<String> cards;
     private int cash; // total uang rupiah
 
@@ -16,11 +16,11 @@ public class Wallet {
     }
 
     // Set owner
-    public void setOwner(String owner) {
+    public void setOwner(Owner owner) {
         this.owner = owner;
     }
 
-    public String getOwner() {
+    public Owner getOwner() {
         return owner;
     }
 
@@ -43,7 +43,7 @@ public class Wallet {
 
     // Deposit money
     public void deposit(int amount) {
-        if (amount <= 0) {
+        if (amount < 0) {
             throw new IllegalArgumentException("Amount must be positive");
         }
         cash += amount;
